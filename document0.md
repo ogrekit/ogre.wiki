@@ -1,6 +1,6 @@
-                        OGRE Javascript version Sample
+OGRE Javascript version Sample
 
-{{https://raw.githubusercontent.com/joeyview/document/master/orge.jpg|oreg}}
+![ogre](https://raw.githubusercontent.com/joeyview/document/master/orge.jpg)
 
 Emscripten is an LLVM-to-JavaScript compiler. It can generate JavaScript from C++/C code. It possibly make PC application run on Web Browser. When I try to convert the PC game engine OGRE which has grown to become one of the most popular open-source graphics rendering engines, I met some limitations:
 *Web browser has low performance when download huge file
@@ -12,7 +12,7 @@ To make OGRE running on Web Browser, I have to add support for downloading files
 
 An option --delay-pack-file is added, it just records the file information in compile time. When in runtime, download the files need by the program. Since Web Brower can download files in parallel, the download time will be shorter than single file. And single JavaScript file size is decreased , the web browser is more stable and higher performance.
 
-{{https://raw.githubusercontent.com/joeyview/document/master/download.png|download}}
+![download](https://raw.githubusercontent.com/joeyview/document/master/download.png)
 
 OGRE uses Plugins to make program more flexible, tens of plugins are used in classic OGRE program. Their interface is dllStartPlugin/dllStopPlugin, if all the plugins in one module, there is namespace issue, you have to rename different plugins’ interface  name to different name, then make things in order. But even do this, we change the OGRE load plugins’s rule. Since the interface name is changed, we need design the new way to load plugins, and make things more complicated, every plugins’ interface name should be passed. We have to make  emscripten support dynamic library.
 
@@ -22,7 +22,7 @@ var _libSample_CameraTrack_so_js=(function(FUNCTION_TABLE_OFFSET, parentModule) 
 
 the OGRE sample dynamic library dependency is 
 
-{{https://raw.githubusercontent.com/joeyview/document/master/libs_tree.png|libs}}
+![libs](https://raw.githubusercontent.com/joeyview/document/master/libs_tree.png)
 
 The leaves in the libraries dependency tree should be load first, other node depend on it, and the node near leaves should be loaded earlier. To calculate the tree, I import depth to show the distance the node from the root. The node which is nearer to root is parent. Record every node to one dimension array, there is three rules:
 *traversal of the tree starts from the root with depth equal 0
